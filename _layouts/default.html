@@ -2,44 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-
     <link rel="stylesheet" href="{{ '/stylesheets/styles.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/stylesheets/pygment_trac.css' | relative_url }}">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <!--[if lt IE 9]>
-    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    {% seo %}
+    {% seo title=false %}
+    {% feed_meta %}
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ '/' | relative_url }}" style="color: inherit; text-decoration: none;">{{ site.title }}</a></h1>
-        <p>{{ site.tagline }}</p>
+    <a class="skip-link" href="#content">Skip to content</a>
 
-        <nav>
-          <ul style="list-style: none; padding: 0;">
-            <li><a href="{{ '/' | relative_url }}">Home</a></li>
-            <li><a href="{{ '/about' | relative_url }}">About</a></li>
-            <li><a href="{{ '/archive' | relative_url }}">Archive</a></li>
-            <li><a href="{{ '/laptop-chaos-fedora-cloud/slides.html' | relative_url }}">Talks</a></li>
-          </ul>
+    <header class="site-header">
+      <div class="container">
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <p class="site-tagline">{{ site.tagline }}</p>
+        <nav class="site-nav" aria-label="Main">
+          <a href="{{ '/' | relative_url }}">Home</a>
+          <a href="{{ '/about/' | relative_url }}">About</a>
+          <a href="{{ '/archive/' | relative_url }}">Archive</a>
+          <a href="{{ '/laptop-chaos-fedora-cloud/slides.html' | relative_url }}">Talks</a>
+          <a href="https://github.com/{{ site.author.github }}">GitHub</a>
         </nav>
+      </div>
+    </header>
 
-        <p class="view"><a href="https://github.com/{{ site.author.github }}">View My GitHub Profile</a></p>
-      </header>
+    <main id="content" class="container">
+      {{ content }}
+    </main>
 
-      <section>
-        {{ content }}
-      </section>
-
-      <footer>
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
-      </footer>
-    </div>
-    <script src="{{ '/javascripts/scale.fix.js' | relative_url }}"></script>
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; Hosted on GitHub Pages</p>
+      </div>
+    </footer>
 
     {% if site.google_analytics %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
